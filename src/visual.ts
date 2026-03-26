@@ -3,6 +3,7 @@
 import powerbi from "powerbi-visuals-api";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
 import "./../style/visual.less";
+import "@maplibre/maplibre-gl-leaflet";
 import { VisualFormattingSettingsModel } from "./settings";
 import * as L from "leaflet";
 import * as d3 from "d3";
@@ -36,7 +37,7 @@ export class Visual implements IVisual {
     private target: HTMLElement;
     private mapContainer: HTMLElement;
     private map: L.Map;
-    private tileLayer: L.TileLayer;
+    private baseMapLayer: L.Layer;
     private width: number = 0;
     private height: number = 0;
     private formattingSettings: VisualFormattingSettingsModel;
@@ -98,12 +99,12 @@ export class Visual implements IVisual {
     private initializeMap(): void {
         this.map = L.map(this.mapContainer, {
             zoomControl: true,
-            attributionControl: true
+            attributionControl: true,
+            minZoom: 1
         }).setView([0, 0], 2);
 
-        this.tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors',
-            maxZoom: 18
+        this.baseMapLayer = L.maplibreGL({
+            style: "https://tiles.openfreemap.org/styles/liberty"
         }).addTo(this.map);
 
         this.routeGroup = L.layerGroup().addTo(this.map);
