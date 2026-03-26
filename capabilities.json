@@ -4,9 +4,8 @@
         "name": "WebAccess",
         "essential": true,
         "parameters": [
-          "https://*.openstreetmap.org",
-          "https://unpkg.com",
-          "https://tile.openstreetmap.org"
+          "https://*.openfreemap.org",
+          "https://tiles.openfreemap.org"
         ]
       }
     ],
